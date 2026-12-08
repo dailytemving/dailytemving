@@ -320,8 +320,8 @@
 
   <header class="head">
     <div class="head__meta">
-      <span class="num">2026. 12. 07</span>
-      <span>레시피 <b class="num" id="recipeHeadCount">8</b> · 육아·선물 <b class="num" id="totalCount">16</b></span>
+      <span class="num">2026. 12. 09</span>
+      <span>레시피 <b class="num" id="recipeHeadCount">12</b> · 육아·선물 <b class="num" id="totalCount">16</b></span>
     </div>
     <h1 class="logo">데일리<em>템빙</em></h1>
     <p class="lede">7세 엄마의 육아템·선물·나들이·집밥 기록</p>
@@ -545,8 +545,32 @@ const PRODUCTS = {
   ]
 };
 
-/* ── 레시피 11편 · 레시피 재료 링크 (3번째 탭 '집밥 레시피') ── */
+/* ── 레시피 12편 · 레시피 재료 링크 (3번째 탭 '집밥 레시피') ── */
 const RECIPES = [
+  {
+    id:'ciabatta', no:'12',
+    title:'노반죽 치아바타',
+    dek:'반죽기 없이 숟가락으로 3분. 발효 1~2시간만 세워두면 겉은 바삭, 속은 구멍 뻥뻥한 빵이 됩니다.',
+    img:'img/recipe_ciabatta.jpg',
+    tags:['강력분','이스트','소금','올리브유'],
+    time:18, level:'아주 쉬움', serves:'4개',
+    ing:[
+      {n:'강력분 250g'},
+      {n:'미지근한 물 200ml'},
+      {n:'인스턴트 드라이 이스트 3g', buy:'이스트'},
+      {n:'소금 5g'},
+      {n:'올리브오일 1큰술'}
+    ],
+    steps:[
+      '볼에 미지근한 물 200ml와 이스트 3g을 먼저 풀고, 강력분 250g·소금 5g·올리브오일 1큰술을 넣습니다. 숟가락으로 3분만 섞으면 끝 — 반죽기는 꺼낼 일이 없어요.',
+      '랩이나 젖은 면보를 덮고 실온에서 1~2시간. 두 배로 부풀고 표면에 기포가 잡히면 맞게 된 것. 겨울엔 전자레인지 안에 물 한 컵과 같이 넣어두면 조금 빨라요.',
+      '오븐은 220도로 예열합니다. 반죽은 치대지 말고 덧가루 뿌린 작업대에 그대로 쏟아, 숟가락이나 스크래퍼로 네 덩이로만 나눕니다.',
+      '220도 오븐 18분. 에어프라이어면 180도 12분 굽고 뒤집어 5분 더. 꺼내 바닥을 두드려 톡 소리가 나면 다 익은 것.'
+    ],
+    note:'섞어 두고 아이 재우면 다음 날 아침 빵이 됩니다. 배대감 이스트 40g은 1,970원(정가 3,490원·43% 할인)이고 3g씩이면 열세 번은 굽습니다. 로켓프레시라 15,000원 이상이면 무료배송, 후기 1,595개라 처음 이스트 살 때 실패가 적어요.',
+    saver:{ name:'에어프라이어 종이호일', desc:'에어프라이어로 구울 때 깔면 반죽이 안 붙고 설거지가 30초. 180도 12분 기준.', buy:'에어프라이어 종이호일' },
+    picks:[{label:'배대감 이스트 40g (1,970원)', buy:'이스트'},{label:'에어프라이어 종이호일', buy:'에어프라이어 종이호일'}]
+  },
   {
     id:'smoothie5', no:'11',
     title:'실패 없는 아침 클렌즈 스무디 5선',
@@ -833,8 +857,9 @@ const RECIPES = [
     picks:[{label:'에스앤비 화이트 스튜 3개', buy:'화이트 스튜 루'},{label:'혼쯔유 500ml', buy:'쯔유'}]
   }
 ];
-/* 레시피·치트키용 쿠파스 단축 링크 (채널 dailytemving) — 21종 */
+/* 레시피·치트키용 쿠파스 단축 링크 (채널 dailytemving) — 25종 */
 const CHEAT = {
+  '이스트':                'https://link.coupang.com/a/jjP4gobgQK',
   '부침가루':              'https://link.coupang.com/a/iFO7gAGhvU',
   '쯔유':                  'https://link.coupang.com/a/iFO5oqLHi0',
   '저당 알룰로스':         'https://link.coupang.com/a/iFO6qV8oMe',
@@ -1118,7 +1143,7 @@ function placesPanelHTML(){
 
 /* ───────────────────── 탭 3: 집밥 레시피 ───────────────────── */
 /* 냉장고 재료 필터 — 고른 재료가 모두 들어간 레시피만 남깁니다 */
-const INGREDIENTS = ['계란','두부','새우','양배추','참치','순두부','설렁탕 육수','닭고기','현미밥','버터','간장','두유면','사과','당근','키위','딸기','요거트'];
+const INGREDIENTS = ['계란','두부','새우','양배추','참치','순두부','설렁탕 육수','닭고기','현미밥','버터','간장','두유면','사과','당근','키위','딸기','요거트','이스트'];
 let picked = [];
 
 function recipesFor(list){
@@ -1175,7 +1200,7 @@ function recipePanelHTML(){
   const list = recipesFor(picked);
   return '' +
     '<h2 class="sr-only">' + esc(TABS.recipe.label) + '</h2>' +
-    '<p class="panel__lead">냉장고에 있는 재료로 오늘 저녁 정하기. ' + RECIPES.length + '편 모두 15분 안에 끝납니다.</p>' +
+    '<p class="panel__lead">냉장고에 있는 재료로 오늘 저녁 정하기. ' + RECIPES.length + '편 모두 손 15분 안에 끝납니다. 발효가 필요한 빵만 1~2시간을 따로 세워두세요.</p>' +
     '<div class="ing-filter">' +
       '<p class="ing-filter__label">냉장고에 있는 재료</p>' +
       '<div class="chips" id="ingChips" role="group" aria-label="냉장고 재료 필터">' + ingChipsHTML() + '</div>' +
