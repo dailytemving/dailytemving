@@ -320,7 +320,7 @@
 
   <header class="head">
     <div class="head__meta">
-      <span class="num">2026. 12. 10</span>
+      <span class="num">2026. 12. 14</span>
       <span>레시피 <b class="num" id="recipeHeadCount">12</b> · 육아·선물 <b class="num" id="totalCount">16</b></span>
     </div>
     <h1 class="logo">데일리<em>템빙</em></h1>
@@ -382,7 +382,7 @@
    화면에서 뺐지만 데이터는 지우지 않고 그대로 두었습니다.
    금액은 정확한 원 단위 대신 가격대(band)만 씁니다 — 쿠팡 가격이 수시로 바뀌어
    옛 금액·할인율을 그대로 노출하면 소비자 오인·표시광고 문제가 될 수 있어서입니다.
-   kids의 band는 2026-12-10 실측(reports/2026-12-10/link-check.md) 기준,
+   kids의 band는 2026-12-14 실측(reports/2026-12-14/link-check.md) 기준,
    화면에 안 나오는 living·diet·beauty는 마지막으로 확인한 가격 기준입니다. */
 const BANDS = {
   u10:  { label:'1만 원 이하', filters:['under10'] },
@@ -1070,7 +1070,7 @@ function giftsPanelHTML(){
     '<p class="panel__lead">7세 딸 키우며 고른 ' + PRODUCTS.kids.length + '개. 금액대 눌러서 바로 보세요.</p>' +
     '<div class="chips" role="group" aria-label="금액대·상황 필터">' + chips + '</div>' +
     noticeHTML() +
-    '<p class="price-note">가격대는 12월 10일 확인 기준이에요. 실시간 가격과 할인 혜택은 쿠팡 상품 페이지에서 확인해 주세요.</p>' +
+    '<p class="price-note">가격대는 12월 14일 확인 기준이에요. 실시간 가격과 할인 혜택은 쿠팡 상품 페이지에서 확인해 주세요.</p>' +
     '<div class="deal-list__head" id="dealHead">' + dealHeadHTML(f, items) + '</div>' +
     '<div id="dealList">' + dealListHTML(items) + '</div>';
 }
