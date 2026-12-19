@@ -77,6 +77,9 @@
   .logo em{font-style:normal;color:var(--green)}
   .lede{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--sub)}
 
+  /* ── 공정위 고지 (페이지 최상단) ── */
+  .aff-top{margin:0;padding:10px 20px;background:var(--green);color:#fff;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:-.005em;text-align:center;word-break:keep-all}
+
   /* ── 메인 탭 (3개) ── */
   .tabs{
     position:sticky;top:0;z-index:30;display:flex;
@@ -142,6 +145,19 @@
   .price-note{margin:11px 0 0;padding:9px 11px;border-radius:8px;background:var(--cream);font-size:12.5px;line-height:1.5;color:var(--sub);word-break:keep-all}
   .badge{font-size:12px;font-weight:600;color:var(--green);background:var(--green-soft);border-radius:5px;padding:2px 7px;line-height:1.5}
   .reviews{font-size:13px;color:var(--muted)}
+
+  /* ── 상단 추천 (가로 스크롤) ── */
+  .feat{margin:18px -20px 0;padding:16px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream)}
+  .feat__head{padding:0 20px}
+  .feat__title{margin:0;font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .feat__title em{font-style:normal;margin-left:5px;font-size:13px;font-weight:600;color:var(--green)}
+  .feat__sub{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--sub);word-break:keep-all}
+  .feat__row{display:flex;gap:10px;margin-top:12px;padding:0 20px 2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .feat__row::-webkit-scrollbar{display:none}
+  .feat__card{flex:0 0 auto;width:116px;scroll-snap-align:start;text-decoration:none;color:inherit}
+  .feat__img{display:block;width:116px;height:116px;border:1px solid var(--line);border-radius:12px;background:#fff;object-fit:contain;padding:4px}
+  .feat__name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font-size:12.5px;font-weight:600;line-height:1.4;letter-spacing:-.02em}
+  .feat__price{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
 
   /* ── 안내·빈 화면 ── */
   .empty{margin:18px 0 0;padding:28px 20px 26px;border:1px dashed #D9D3C6;border-radius:14px;background:var(--cream);text-align:center}
@@ -318,10 +334,13 @@
 <body>
 <div class="page">
 
+  <!-- 공정위 고지: 쿠팡 파트너스 심사 기준상 페이지 최상단에 둡니다 -->
+  <p class="aff-top">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
   <header class="head">
     <div class="head__meta">
-      <span class="num">2026. 12. 14</span>
-      <span>레시피 <b class="num" id="recipeHeadCount">12</b> · 육아·선물 <b class="num" id="totalCount">16</b></span>
+      <span class="num">2026. 12. 19</span>
+      <span>레시피 <b class="num" id="recipeHeadCount">12</b> · 육아·선물 <b class="num" id="totalCount">24</b></span>
     </div>
     <h1 class="logo">데일리<em>템빙</em></h1>
     <p class="lede">7세 엄마의 육아템·선물·나들이·집밥 기록</p>
@@ -378,12 +397,14 @@
    ===================================================================== */
 
 /* ── 상품 데이터 ──
-   화면에는 PRODUCTS.kids 16종만 그립니다. living·diet·beauty는 이번 개편에서
+   화면에는 PRODUCTS.kids 24종만 그립니다. living·diet·beauty는 이번 개편에서
    화면에서 뺐지만 데이터는 지우지 않고 그대로 두었습니다.
    금액은 정확한 원 단위 대신 가격대(band)만 씁니다 — 쿠팡 가격이 수시로 바뀌어
    옛 금액·할인율을 그대로 노출하면 소비자 오인·표시광고 문제가 될 수 있어서입니다.
-   kids의 band는 2026-12-14 실측(reports/2026-12-14/link-check.md) 기준,
-   화면에 안 나오는 living·diet·beauty는 마지막으로 확인한 가격 기준입니다. */
+   kids의 band는 2026-12-19 확인 기준(기존 16종 12-14 실측 +
+   신규 8종 12-19 실측 reports/2026-12-19/links-*.md),
+   화면에 안 나오는 living·diet·beauty는 마지막으로 확인한 가격 기준입니다.
+   xmas:true는 상단 '크리스마스 추천템'과 필터 칩에 함께 노출됩니다. */
 const BANDS = {
   u10:  { label:'1만 원 이하', filters:['under10'] },
   l12:  { label:'1~2만 원대',  filters:['mid'] },
@@ -475,6 +496,48 @@ const PRODUCTS = {
       img:'img/beauty_aclear.png', url:'https://link.coupang.com/a/iFV1Fto0oS' }
   ],
   kids: [
+    /* ── 2026-12-19 신규 8종 (크리스마스 추천템) ── */
+    { name:'플라스틱 구슬 접시 투명 32cm, 4개',
+      hook:'쟁반 대신 이거 하나만 깔아도 식탁 분위기 싹 바뀌는 투명 구슬 접시',
+      note:'32cm 큰 접시 4개 세트라 홈파티 세팅에 딱 맞아요. 구슬 무늬와 금테 덕분에 플라스틱 같지 않고 고급스러워 보여요.',
+      band:'l12', reviews:17, rocket:true, xmas:true,
+      img:'img/kids_bead_plate.jpg', url:'https://link.coupang.com/a/jAoX4QG7jg' },
+    { name:'이홈베이킹 대나무별픽 12cm',
+      hook:'과일 꼬치 끝이 별 모양, 키위·바나나 꽂기만 해도 홈파티 분위기',
+      note:'100개입이라 파티 한 번에 넉넉해요. 바나나를 별 모양틀로 찍어 끼우면 아이들이 먼저 집어가요.',
+      band:'u10', reviews:373, rocket:true, xmas:true,
+      img:'img/kids_star_pick.jpg', url:'https://link.coupang.com/a/jApd8OJBAG' },
+    { name:'주니토니 사운드북 구구단 송 + 세계 수도송 세트',
+      hook:'노래로 구구단·세계 수도가 저절로 외워지는 사운드북 2권 세트',
+      note:'어린이집에서 배운 노래를 집에서도 찾게 되는 세트예요. 소리가 큰 편이라 밤에는 볼륨을 줄여 주세요.',
+      band:'l35', reviews:33, rocket:false, xmas:true,
+      img:'img/kids_junnitoni.jpg', url:'https://link.coupang.com/a/jBXntVEDUi' },
+    { name:'똘똘이 치카치카목욕 61010',
+      hook:'목욕 싫어하던 아이가 "목욕하자" 하면 고개를 끄덕인 목욕놀이 인형',
+      note:'할머니가 선물해 준 뒤로 목욕하자고 하면 고개를 끄덕이게 됐어요. 일반 택배라 크리스마스 선물로 쓰려면 여유 있게 주문하세요.',
+      band:'l35', reviews:834, rocket:false, xmas:true,
+      img:'img/kids_ddolddori.jpg', url:'https://link.coupang.com/a/jBXtCrQ6gK' },
+    { name:'그로다 쫀스틱 480개입 24색',
+      hook:'풀도 가위도 없이 구부려 붙이면 끝, 24색 480개 미술놀이',
+      note:'유기농 비즈왁스라 손에 끈적임이 덜하고 재사용도 돼요. 일반 택배라 방학 전에 미리 주문해 두기 좋아요.',
+      band:'l23', reviews:7, rocket:false, xmas:true,
+      img:'img/kids_groda.jpg', url:'https://link.coupang.com/a/jBZAlNB9dA' },
+    { name:'델리시 데코 초코 크림 소프트펜 10개',
+      hook:'중탕 없이 뚜껑만 열면 바로 짜지는 초코펜, 딸기 산타 눈코입 금방 그려요',
+      note:'맛보다 편함이 장점이에요. 10개입이라 아이들과 눈코입 그리기 나눠 쓰기 넉넉해요.',
+      band:'u10', reviews:58, rocket:true, xmas:true,
+      img:'img/kids_chocopen.jpg', url:'https://link.coupang.com/a/jBW69qrCYC' },
+    { name:'코멧 야채 커터 모양틀 12개 세트',
+      hook:'바나나 별 모양 1분 컷, 쿠키·과일·야채 다 찍히는 모양틀 12개',
+      note:'대형·소형 12개 세트라 과일이랑 쿠키 반죽에 같이 써요. 별 모양으로 찍은 바나나가 아이들 반응 제일 좋았어요.',
+      band:'u10', reviews:944, rocket:true, xmas:true,
+      img:'img/kids_cutter.jpg', url:'https://link.coupang.com/a/jBW1CyBuEe' },
+    { name:'블렌디 포션 커피 블랙 24개입',
+      hook:'물 타면 아메리카노, 우유 타면 라떼 — 홈파티 커피도 캡슐 하나면 끝',
+      note:'캡슐형 원액이라 커피 머신 없이도 카페 맛이 나요. 24개입이면 손님이 여럿 와도 넉넉해요.',
+      band:'l12', reviews:23818, rocket:true, xmas:true,
+      img:'img/kids_blendy.jpg', url:'https://link.coupang.com/a/jBXgM3ao2e' },
+    /* ── 기존 16종 ── */
     { name:'윈터 쿠키키트 820g, 1개 (쿠키 20개입 + 아이싱 4색)',
       hook:'반죽도 오븐도 없이 쿠키에 아이싱만 콕콕, 7세가 제일 오래 앉아 있던 겨울 놀이',
       note:'아이싱이 손에 묻고 쿠키가 달아서 하루 두세 개씩만 꺼내주게 돼요. 20개라 크리스마스 전까지 나눠 하기 좋아요.',
@@ -907,9 +970,10 @@ const TABS = {
   recipe: { label:'집밥 레시피' }
 };
 
-/* ── 금액대·상황 필터 5개 ── */
+/* ── 금액대·상황 필터 6개 ── */
 const FILTERS = [
   { key:'all',     label:'전체',            sub:'생일·답례품·입학준비까지 한 번에' },
+  { key:'xmas',    label:'크리스마스 추천',  sub:'홈파티 세팅부터 산타 선물까지, 12월에 새로 담은 것' },
   { key:'under10', label:'1만 이하 선물',   sub:'친구 생일 답례품, 부담 없는 선' },
   { key:'mid',     label:'1~3만 생일선물',  sub:'생일선물 단골, 실패가 제일 적은 구간' },
   { key:'big',     label:'3만+ 큰선물',     sub:'조카·큰 선물, 몇 년 쓰는 것만' },
@@ -1007,7 +1071,7 @@ let currentFilter = 'all';   /* 탭 1 안의 금액대·상황 필터 */
 /* ───────────────────── 탭 1: 상품 리스트 ───────────────────── */
 /* 상품의 가격대와 필터 소속 — 가격대 하나로 필터·라벨이 같이 정해져 엇갈리지 않습니다 */
 function bandOf(p){ return BANDS[p.band] || BANDS.u10; }
-function filtersOf(p){ return (BANDS[p.band] || BANDS.u10).filters.concat(p.school ? ['school'] : []); }
+function filtersOf(p){ return (BANDS[p.band] || BANDS.u10).filters.concat(p.xmas ? ['xmas'] : [], p.school ? ['school'] : []); }
 
 function itemsFor(key){
   if (key === 'all') return PRODUCTS.kids;
@@ -1067,12 +1131,35 @@ function giftsPanelHTML(){
   }).join('');
   return '' +
     '<h2 class="sr-only">' + esc(TABS.gifts.label) + '</h2>' +
-    '<p class="panel__lead">7세 딸 키우며 고른 ' + PRODUCTS.kids.length + '개. 금액대 눌러서 바로 보세요.</p>' +
+    '<p class="panel__lead">7세 딸 키우며 고른 ' + PRODUCTS.kids.length + '개. 크리스마스 추천템부터 금액대별로 눌러서 바로 보세요.</p>' +
+    featuredHTML() +
     '<div class="chips" role="group" aria-label="금액대·상황 필터">' + chips + '</div>' +
     noticeHTML() +
-    '<p class="price-note">가격대는 12월 14일 확인 기준이에요. 실시간 가격과 할인 혜택은 쿠팡 상품 페이지에서 확인해 주세요.</p>' +
+    '<p class="price-note">가격대는 12월 19일 확인 기준이에요. 실시간 가격과 할인 혜택은 쿠팡 상품 페이지에서 확인해 주세요.</p>' +
     '<div class="deal-list__head" id="dealHead">' + dealHeadHTML(f, items) + '</div>' +
     '<div id="dealList">' + dealListHTML(items) + '</div>';
+}
+
+/* 상단 추천: 이번 주 새로 담은 크리스마스 추천템 8종 (가로 스크롤) */
+function featuredHTML(){
+  const items = PRODUCTS.kids.filter(function (p){ return p.xmas; });
+  if (!items.length) return '';
+  return '<section class="feat" aria-label="크리스마스 추천템">' +
+    '<div class="feat__head">' +
+      '<h3 class="feat__title">크리스마스 추천템<em class="num">' + items.length + '</em></h3>' +
+      '<p class="feat__sub">홈파티 세팅부터 산타 선물까지, 이번 주 새로 담은 것만 모았어요</p>' +
+    '</div>' +
+    '<div class="feat__row">' +
+      items.map(function (p){
+        return '<a class="feat__card" href="' + esc(p.url) + '" target="_blank" rel="nofollow sponsored noopener" ' +
+          'data-item="' + esc(p.name) + '" data-cat="크리스마스 추천" data-band="' + esc(bandOf(p).label) + '">' +
+          '<img class="feat__img" src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' +
+          '<span class="feat__name">' + esc(p.name) + '</span>' +
+          '<span class="feat__price">' + esc(bandOf(p).label) + '</span>' +
+        '</a>';
+      }).join('') +
+    '</div>' +
+  '</section>';
 }
 
 /* ───────────────────── 탭 2: 아이랑 갈 곳 ───────────────────── */
