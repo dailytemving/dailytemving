@@ -339,7 +339,7 @@
 
   <header class="head">
     <div class="head__meta">
-      <span class="num">2026. 12. 19</span>
+      <span class="num">2026. 12. 21</span>
       <span>레시피 <b class="num" id="recipeHeadCount">12</b> · 육아·선물 <b class="num" id="totalCount">24</b></span>
     </div>
     <h1 class="logo">데일리<em>템빙</em></h1>
@@ -401,8 +401,9 @@
    화면에서 뺐지만 데이터는 지우지 않고 그대로 두었습니다.
    금액은 정확한 원 단위 대신 가격대(band)만 씁니다 — 쿠팡 가격이 수시로 바뀌어
    옛 금액·할인율을 그대로 노출하면 소비자 오인·표시광고 문제가 될 수 있어서입니다.
-   kids의 band는 2026-12-19 확인 기준(기존 16종 12-14 실측 +
-   신규 8종 12-19 실측 reports/2026-12-19/links-*.md),
+   kids의 band는 2026-12-21 주간 점검 반영(기존 16종 12-14 실측 + 신규 8종 12-19 실측,
+   reports/2026-12-21/link-check.md — 넘버블록스 l35, 볼클레이 8개 링크·rocket:false, 우봉고 ship),
+   rocket:false는 '무료배송' 배지, 배송비가 따로 붙는 상품은 ship 필드로 배지 문구를 바꿉니다.
    화면에 안 나오는 living·diet·beauty는 마지막으로 확인한 가격 기준입니다.
    xmas:true는 상단 '크리스마스 추천템'과 필터 칩에 함께 노출됩니다. */
 const BANDS = {
@@ -484,7 +485,7 @@ const PRODUCTS = {
       img:'img/beauty_idesel.png', url:'https://link.coupang.com/a/iFULMVOv7Y' },
     { name:'바이오더마 아토덤 울트라 크림, 500ml',
       hook:'대용량 보습 크림, 온 가족이 같이 씁니다',
-      band:'l23', reviews:5646, rocket:false,
+      band:'l12', reviews:5646, rocket:false,
       img:'img/beauty_bioderma.png', url:'https://link.coupang.com/a/iFV02tqpbw' },
     { name:'고려은단 비타민C 1000, 180정',
       hook:'후기 32만, 하루 한 알로 반년',
@@ -565,8 +566,8 @@ const PRODUCTS = {
       img:'img/kids_clock_calendar.jpg', url:'https://link.coupang.com/a/iI9gfKw2Me' },
     { name:'코리아보드게임즈 우봉고 미니 두뇌트레이닝게임, 1개',
       hook:'식당·여행 갈 때 유튜브 대신 가방에 쏙 넣는 1만 원대 공간지각 게임',
-      note:'만 7세 기준 처음 2~3판만 같이 룰 잡아주면 혼자서도 15분씩 푹 빠져요.',
-      band:'l12', reviews:2904, rocket:true, school:true,
+      note:'만 7세 기준 처음 2~3판만 같이 룰 잡아주면 혼자서도 15분씩 푹 빠져요. 배송비 3,000원은 따로 붙어요.',
+      band:'l12', reviews:2904, rocket:false, ship:'업체직송', school:true,
       img:'img/kids_ubongo_mini.jpg', url:'https://link.coupang.com/a/iI9i18p8GP' },
     { name:'머리가 좋아지는 쓱 접어 오리기, 예림당',
       hook:'접어서 자르면 튀어나오는 반전에 혼자 30분 앉아 있어요',
@@ -591,17 +592,17 @@ const PRODUCTS = {
     { name:'캐치티니핑 두뇌플레이 플러스 세트, 1개',
       hook:'티니핑 좋아하는 딸이 두 번 산 문제집이에요',
       note:'한 번 풀면 끝나서 재사용은 안 돼요. 후기가 27개뿐인 건 감안하세요.',
-      band:'l12', reviews:27, rocket:true, school:true,
+      band:'l12', reviews:27, rocket:false, school:true,
       img:'img/kids_teenieping.png', url:'https://link.coupang.com/a/iI7ZxBDFsa' },
-    { name:'볼클레이 양면 윈도우 아트, 1세트',
+    { name:'볼클레이 양면 윈도우 아트, 8개',
       hook:'창문에 붙여두면 우리 집이 잠깐 갤러리가 돼요',
       note:'유리에 기름때가 있으면 잘 안 붙어요. 한 번 닦고 붙이면 오래가요.',
-      band:'u10', reviews:1192, rocket:true,
-      img:'img/kids_ballclay.jpg', url:'https://link.coupang.com/a/iI70NvbK8a' },
+      band:'u10', reviews:1192, rocket:false,
+      img:'img/kids_ballclay.jpg', url:'https://link.coupang.com/a/jEvzWUxx4S' },
     { name:'맥킹덤 롤러코스터 맥타일즈 자석블럭 마블런, 104PCS',
       hook:'무너져도 다시 세우는 1시간, 생일 선물로 제일 반응 좋았어요',
       note:'5만 원대라 글만 보고 결제하긴 무거워요. 몇 년 쓰는 교구라 선물 예산으로 보세요.',
-      band:'g50', reviews:142, rocket:true, school:true,
+      band:'g50', reviews:142, rocket:false, school:true,
       img:'img/kids_maptiles.png', url:'https://link.coupang.com/a/iI7YfxCAJU' },
     { name:'물 아저씨 과학 그림책 1~20권 세트 양장, 예림당',
       hook:'단권 1~2권 먼저 읽어보고 아이가 빠졌을 때 들이는 20권 세트',
@@ -616,7 +617,7 @@ const PRODUCTS = {
     { name:'넘버블록스 핫 닷츠 1-20 액티비티 북 1권+2권+펜, 1세트',
       hook:'7세 아이가 영어 숫자 문제를 혼자 콕콕 찍으며 풀어요',
       note:'펜 음성이 영어라서, 한글 설명 대신 자연스러운 영어 노출을 원하는 집에만 추천해요.',
-      band:'g50', reviews:72, rocket:true, school:true,
+      band:'l35', reviews:72, rocket:true, school:true,
       img:'img/kids_numberblocks.jpg', url:'https://link.coupang.com/a/iI5bLjQ68W' }
   ]
 };
@@ -1095,7 +1096,7 @@ function dealHTML(p, idx){
       (p.note ? '<span class="deal__note">' + esc(p.note) + '</span>' : '') +
       '<span class="deal__meta">' +
         '<span class="price">' + esc(bandOf(p).label) + '</span>' +
-        '<span class="badge">' + (p.rocket ? '로켓배송' : '무료배송') + '</span>' +
+        '<span class="badge">' + (p.rocket ? '로켓배송' : (p.ship || '무료배송')) + '</span>' +
         '<span class="reviews num">후기 ' + count(p.reviews) + '</span>' +
       '</span>' +
     '</span>' +
@@ -1135,7 +1136,7 @@ function giftsPanelHTML(){
     featuredHTML() +
     '<div class="chips" role="group" aria-label="금액대·상황 필터">' + chips + '</div>' +
     noticeHTML() +
-    '<p class="price-note">가격대는 12월 19일 확인 기준이에요. 실시간 가격과 할인 혜택은 쿠팡 상품 페이지에서 확인해 주세요.</p>' +
+    '<p class="price-note">가격대는 12월 21일 확인 기준이에요. 실시간 가격과 할인 혜택은 쿠팡 상품 페이지에서 확인해 주세요.</p>' +
     '<div class="deal-list__head" id="dealHead">' + dealHeadHTML(f, items) + '</div>' +
     '<div id="dealList">' + dealListHTML(items) + '</div>';
 }
