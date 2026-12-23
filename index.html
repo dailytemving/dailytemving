@@ -144,6 +144,8 @@
   .price{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.015em}
   .price-note{margin:11px 0 0;padding:9px 11px;border-radius:8px;background:var(--cream);font-size:12.5px;line-height:1.5;color:var(--sub);word-break:keep-all}
   .badge{font-size:12px;font-weight:600;color:var(--green);background:var(--green-soft);border-radius:5px;padding:2px 7px;line-height:1.5}
+  .badge--soldout{color:var(--sale);background:#FBECE8}
+  .badge--stock{color:#7A5B1E;background:#FBF4E3}
   .reviews{font-size:13px;color:var(--muted)}
 
   /* ── 상단 추천 (가로 스크롤) ── */
@@ -233,6 +235,8 @@
     font-size:14px;line-height:1.3;font-weight:500;letter-spacing:-.02em;color:var(--ink);text-decoration:none;
   }
   .cheat span{flex:0 0 auto;color:var(--green);font-size:12px}
+  .cheat .cheat__name{flex:1 1 auto;min-width:0;color:var(--ink);font-size:14px;line-height:1.35}
+  .cheat .cheat__out{display:inline-block;margin-left:4px;padding:0 5px;border-radius:4px;background:#FBECE8;color:var(--sale);font-size:11.5px;font-weight:600;line-height:1.6;vertical-align:1px}
   .cheat:active{background:var(--cream)}
   .cheat-grid li:last-child:nth-child(odd){grid-column:1 / -1}
   .cheat-note{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
@@ -339,7 +343,7 @@
 
   <header class="head">
     <div class="head__meta">
-      <span class="num">2026. 12. 21</span>
+      <span class="num">2026. 12. 23</span>
       <span>레시피 <b class="num" id="recipeHeadCount">12</b> · 육아·선물 <b class="num" id="totalCount">24</b></span>
     </div>
     <h1 class="logo">데일리<em>템빙</em></h1>
@@ -397,13 +401,18 @@
    ===================================================================== */
 
 /* ── 상품 데이터 ──
-   화면에는 PRODUCTS.kids 24종만 그립니다. living·diet·beauty는 이번 개편에서
+   화면에는 PRODUCTS.kids 37종만 그립니다. living·diet·beauty는 이번 개편에서
    화면에서 뺐지만 데이터는 지우지 않고 그대로 두었습니다.
    금액은 정확한 원 단위 대신 가격대(band)만 씁니다 — 쿠팡 가격이 수시로 바뀌어
    옛 금액·할인율을 그대로 노출하면 소비자 오인·표시광고 문제가 될 수 있어서입니다.
    kids의 band는 2026-12-21 주간 점검 반영(기존 16종 12-14 실측 + 신규 8종 12-19 실측,
    reports/2026-12-21/link-check.md — 넘버블록스 l35, 볼클레이 8개 링크·rocket:false, 우봉고 ship),
+   plus 2026-12-23 신규 13종(12/20~23 발행·예약·링크 발급분, reports/2026-12-20~23/links-*.md).
+   12-23 신규 중 쿠팡 페이지 접속 차단으로 제3자 추적 사이트 기준인 가격대(가랜드 u10·관자 u10·연두부 u10·
+   허브맛솔트 u10·펩시 l23)는 변동 가능 — note에 기준일을 적었습니다.
    rocket:false는 '무료배송' 배지, 배송비가 따로 붙는 상품은 ship 필드로 배지 문구를 바꿉니다.
+   soldout:true는 '일시품절' 배지(플라스틱 구슬 접시 4개 옵션, 12-21 확인), stockNote는 재고 경고 문구
+   (톰토미 '단 3개 남음', 12-20 확인)를 카드·상단 추천에 함께 표시합니다.
    화면에 안 나오는 living·diet·beauty는 마지막으로 확인한 가격 기준입니다.
    xmas:true는 상단 '크리스마스 추천템'과 필터 칩에 함께 노출됩니다. */
 const BANDS = {
@@ -497,11 +506,77 @@ const PRODUCTS = {
       img:'img/beauty_aclear.png', url:'https://link.coupang.com/a/iFV1Fto0oS' }
   ],
   kids: [
+    /* ── 2026-12-23 신규 13종 (크리스마스·연말 + 육아·먹거리) ── */
+    { name:'크리스마스 가랜드 루돌프 트리 홈 파티 소품 장식, 1개',
+      hook:'벽에 걸면 크리스마스 끝, 루돌프와 트리가 한 줄에',
+      note:'사슴 3마리와 트리 2그루가 한 줄에 달려 있어요. 3천 원대라 현관문·아이 방문에 하나씩 걸어도 부담이 없어요. 가격은 변동될 수 있어요.',
+      band:'u10', reviews:130, rocket:true, xmas:true,
+      img:'img/kids_xmas_garland.jpg', url:'https://link.coupang.com/a/jG9Jd1T4jQ'},
+    { name:'제니베이커리 4믹스 쿠키, 320g, 1개',
+      hook:'홍콩 가면 사오던 제니쿠키, 곰돌이 틴케이스로 크리스마스 선물 완성',
+      note:'버터 쿠키 4가지가 한 통에 30개쯤 들어 있어요. 케이스가 예쁜 대신 살짝 눌려 올 수 있다는 후기도 있으니 선물용은 여유 있게 주문하세요.',
+      band:'l23', reviews:2833, rocket:true, xmas:true,
+      img:'img/kids_jennybakery.jpg', url:'https://link.coupang.com/a/jEjSr4SqvQ'},
+    { name:'동원 리얼 관자 크랩스 버터구이, 72g, 1개',
+      hook:'홈파티 한 접시, 버터 향 가득한 관자구이로 마무리',
+      note:'1개 72g이라 사람 수에 맞게 여러 개 담아야 해요. 12월 22일 기준 2천 원대였는데 가격 변동이 잦아요.',
+      band:'u10', reviews:2274, rocket:true, xmas:true,
+      img:'img/kids_dongwon_scallop.jpg', url:'https://link.coupang.com/a/jG9xpomypF'},
+    { name:'스탠리 카페 투고 트래블 머그, 로즈쿼츠, 354ml',
+      hook:'손잡이 달린 스탠리 텀블러, 커피 타서 들고 다니기 딱 좋아요',
+      note:'로즈쿼츠 색상은 354ml와 473ml 두 가지로 담았어요. 와우쿠폰 적용가라 회원·기간에 따라 달라질 수 있어요.',
+      band:'l35', reviews:7611, rocket:true, xmas:true,
+      img:'img/kids_stanley_354.jpg', url:'https://link.coupang.com/a/jF1GAFUca4'},
+    { name:'스탠리 카페 투고 트래블 머그, 로즈쿼츠, 473ml',
+      hook:'커피 한 잔 더 넉넉하게, 473ml 스탠리 머그',
+      note:'354ml보다 용량이 커서 커피와 물을 같이 담아도 돼요. 591ml와 다른 색상은 일시품절이 많았어요.',
+      band:'l35', reviews:7611, rocket:true, xmas:true,
+      img:'img/kids_stanley_473.jpg', url:'https://link.coupang.com/a/jF1MWA6ypU'},
+    { name:'갭 히말라야 키즈 부츠',
+      hook:'한겨울 등원길, 발목까지 올라오는 털부츠 하나로 끝',
+      note:'블랙 기준 180·190 사이즈만 선택할 수 있었어요. 다른 색상과 사이즈는 주문 화면에서 확인하세요.',
+      band:'l35', reviews:477, rocket:true, xmas:true,
+      img:'img/kids_gapboots.jpg', url:'https://link.coupang.com/a/jDG2Ch1ZEO'},
+    { name:'톰토미 한국을 빛낸 100명의 위인들 사운드북 + 위인카드 세트',
+      hook:'유치원에서 배우는 100명의 위인들, 집에서 노래로 따라 불러요',
+      note:'사운드북과 위인카드가 함께 들어 있어요. 위인카드는 세이펜이 따로 필요하고, 재고가 3개 남았다고 떴던 상품이라 품절되면 아쉬워요.',
+      band:'l23', reviews:72, rocket:true, xmas:true, stockNote:'재고 소량(변동 가능)',
+      img:'img/kids_tomtomi.jpg', url:'https://link.coupang.com/a/jDFWUSoPjE'},
+    { name:'NEW 바바파파 전 40권, 연두비',
+      hook:'5살부터 초등 저학년까지 빠지는 바바 가족, 40권 전집',
+      note:'최신 개정판은 아니지만 내용은 같고 판매량이 제일 많은 구성이라고 해요. 최신판(스티커북 포함)은 판매자배송으로 118,150원에 따로 있어요.',
+      band:'g100', reviews:9, rocket:true, xmas:true,
+      img:'img/kids_barbapapa.jpg', url:'https://link.coupang.com/a/jDKdGxVz5w'},
+    { name:'브리스틱 에르고 2단계 어린이 칫솔, 5개입, 1세트',
+      hook:'5색이라 아이가 자기 칫솔을 스스로 찾아요',
+      note:'3세부터 10세 미만 2단계 칫솔이에요. 5개입 1세트 15,890원이고 4세트부터는 1개당 2,200원으로 내려가요.',
+      band:'l12', reviews:2248, rocket:true,
+      img:'img/kids_toothbrush.jpg', url:'https://link.coupang.com/a/jDHmuHabXo'},
+    { name:'풀무원 한끼연두부 110g + 오리엔탈유자 소스 8g 세트',
+      hook:'하트 모양 유자소스 연두부, 꺼내서 접시에 옮기면 완성',
+      note:'110g 한 팩에 소스가 따로 들어 있어요. 사진은 집에서 꺼내본 하트 연두부 모습이에요.',
+      band:'u10', reviews:5561, rocket:true,
+      img:'img/kids_pulmuone_tofu.jpg', url:'https://link.coupang.com/a/jG8TwsdICO'},
+    { name:'청정원 허브맛솔트 순한맛, 52g, 2개',
+      hook:'계란·고기 밑간에 한 번, 순한맛이라 아이 밥에도 쓰기 좋아요',
+      note:'52g 두 통 세트예요. 평점 5.0에 후기 3,400개가 넘는 제품이라 처음 사는 것도 부담이 없어요.',
+      band:'u10', reviews:3406, rocket:true,
+      img:'img/kids_herbsalt.jpg', url:'https://link.coupang.com/a/jG8WHt1CLY'},
+    { name:'백설 허브맛 솔트 오리지널, 50g, 1개',
+      hook:'닭요리·계란 밑간에 뿌려 쓰는 오리지널 허브솔트',
+      note:'50g 한 통이에요. 12월 21일엔 2,470원, 12월 23일 추적 사이트에선 2,100원대로 봤어요.',
+      band:'u10', reviews:4964, rocket:true,
+      img:'img/kids_baekseol_herbsalt.jpg', url:'https://link.coupang.com/a/jE14zB2Ce4'},
+    { name:'펩시 프리바이오틱 제로슈거 요거트향, 355ml, 24개',
+      hook:'CU 1+1 행사 중인 요거트향 펩시, 24캔이면 1캔당 900원 안쪽',
+      note:'355ml 한 캔에 7kcal·식이섬유 2.5g인 제로슈거 음료예요. 24개와 48개 옵션만 있고, 12월 22일 기준 24개가 20,900원이었어요.',
+      band:'l23', reviews:148, rocket:true,
+      img:'img/kids_pepsi_prebio.jpg', url:'https://link.coupang.com/a/jG96TbgNaK'},
     /* ── 2026-12-19 신규 8종 (크리스마스 추천템) ── */
     { name:'플라스틱 구슬 접시 투명 32cm, 4개',
       hook:'쟁반 대신 이거 하나만 깔아도 식탁 분위기 싹 바뀌는 투명 구슬 접시',
-      note:'32cm 큰 접시 4개 세트라 홈파티 세팅에 딱 맞아요. 구슬 무늬와 금테 덕분에 플라스틱 같지 않고 고급스러워 보여요.',
-      band:'l12', reviews:17, rocket:true, xmas:true,
+      note:'32cm 큰 접시 4개 세트라 홈파티 세팅에 딱 맞아요. 구슬 무늬와 금테 덕분에 플라스틱 같지 않고 고급스러워 보여요. 다만 12월 21일 확인 기준 4개 세트는 일시품절이니 8개 옵션이나 재입고 알림을 확인하세요.',
+      band:'l12', reviews:17, rocket:true, xmas:true, soldout:true,
       img:'img/kids_bead_plate.jpg', url:'https://link.coupang.com/a/jAoX4QG7jg' },
     { name:'이홈베이킹 대나무별픽 12cm',
       hook:'과일 꼬치 끝이 별 모양, 키위·바나나 꽂기만 해도 홈파티 분위기',
@@ -963,6 +1038,8 @@ const CHEAT = {
   '스무디 보틀':           'https://link.coupang.com/a/jbvMd4zZS0',
   '레몬즙':                'https://link.coupang.com/a/iREme2DGFg'
 };
+/* 2026-12-21 점검에서 일시품절(재입고 알림신청)으로 확인된 재료 — 링크는 그대로 두고 표시만 붙입니다 */
+const CHEAT_SOLDOUT = { '한촌 설렁탕 육수': 1 };
 
 /* ── 메인 탭 3개 ── */
 const TABS = {
@@ -1097,6 +1174,8 @@ function dealHTML(p, idx){
       '<span class="deal__meta">' +
         '<span class="price">' + esc(bandOf(p).label) + '</span>' +
         '<span class="badge">' + (p.rocket ? '로켓배송' : (p.ship || '무료배송')) + '</span>' +
+        (p.soldout ? '<span class="badge badge--soldout">일시품절</span>' : '') +
+        (p.stockNote ? '<span class="badge badge--stock">' + esc(p.stockNote) + '</span>' : '') +
         '<span class="reviews num">후기 ' + count(p.reviews) + '</span>' +
       '</span>' +
     '</span>' +
@@ -1136,12 +1215,12 @@ function giftsPanelHTML(){
     featuredHTML() +
     '<div class="chips" role="group" aria-label="금액대·상황 필터">' + chips + '</div>' +
     noticeHTML() +
-    '<p class="price-note">가격대는 12월 21일 확인 기준이에요. 실시간 가격과 할인 혜택은 쿠팡 상품 페이지에서 확인해 주세요.</p>' +
+    '<p class="price-note">가격대는 12월 23일 확인 기준이에요. 일부 상품은 쿠팡 가격이 자주 바뀌어 실제 가격과 다를 수 있어요. 실시간 가격과 할인 혜택은 쿠팡 상품 페이지에서 확인해 주세요.</p>' +
     '<div class="deal-list__head" id="dealHead">' + dealHeadHTML(f, items) + '</div>' +
     '<div id="dealList">' + dealListHTML(items) + '</div>';
 }
 
-/* 상단 추천: 이번 주 새로 담은 크리스마스 추천템 8종 (가로 스크롤) */
+/* 상단 추천: 이번 주 새로 담은 크리스마스 추천템 (가로 스크롤) */
 function featuredHTML(){
   const items = PRODUCTS.kids.filter(function (p){ return p.xmas; });
   if (!items.length) return '';
@@ -1156,7 +1235,7 @@ function featuredHTML(){
           'data-item="' + esc(p.name) + '" data-cat="크리스마스 추천" data-band="' + esc(bandOf(p).label) + '">' +
           '<img class="feat__img" src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' +
           '<span class="feat__name">' + esc(p.name) + '</span>' +
-          '<span class="feat__price">' + esc(bandOf(p).label) + '</span>' +
+          '<span class="feat__price">' + esc(bandOf(p).label) + (p.soldout ? ' · 일시품절' : '') + (p.stockNote ? ' · 재고 소량' : '') + '</span>' +
         '</a>';
       }).join('') +
     '</div>' +
@@ -1311,7 +1390,9 @@ function cheatGridHTML(){
   return '<ul class="cheat-grid">' + Object.keys(CHEAT).map(function (k){
     return '<li>' +
       '<a class="cheat" href="' + esc(CHEAT[k]) + '" target="_blank" rel="nofollow sponsored noopener" ' +
-        'data-item="' + esc(k) + '" data-cat="레시피 재료">' + esc(k) + ' <span aria-hidden="true">↗</span></a>' +
+        'data-item="' + esc(k) + '" data-cat="레시피 재료">' +
+        '<span class="cheat__name">' + esc(k) + (CHEAT_SOLDOUT[k] ? '<b class="cheat__out">일시품절</b>' : '') + '</span>' +
+        ' <span aria-hidden="true">↗</span></a>' +
     '</li>';
   }).join('') + '</ul>';
 }
@@ -1442,7 +1523,7 @@ function sheetHTML(r){
         '<span class="ing__box" aria-hidden="true"></span>' +
         '<span class="ing__name">' + esc(it.n) + '</span>' +
       '</label>' +
-      (it.buy ? '<a class="ing__buy" href="' + esc(buyUrl(it.buy)) + '" target="_blank" rel="nofollow sponsored noopener" data-item="' + esc(it.buy) + '" data-cat="레시피 재료">로켓배송 →</a>' : '') +
+      (it.buy ? '<a class="ing__buy" href="' + esc(buyUrl(it.buy)) + '" target="_blank" rel="nofollow sponsored noopener" data-item="' + esc(it.buy) + '" data-cat="레시피 재료">' + (CHEAT_SOLDOUT[it.buy] ? '일시품절 · 보기 →' : '로켓배송 →') + '</a>' : '') +
     '</li>';
   }).join('');
 
@@ -1452,7 +1533,7 @@ function sheetHTML(r){
 
   const picksHTML = r.picks.map(function (p){
     return '<li><a class="pick" href="' + esc(buyUrl(p.buy)) + '" target="_blank" rel="nofollow sponsored noopener" ' +
-      'data-item="' + esc(p.label) + '" data-cat="레시피 재료">' + esc(p.label) + ' <span aria-hidden="true">↗</span></a></li>';
+      'data-item="' + esc(p.label) + '" data-cat="레시피 재료">' + esc(p.label) + (CHEAT_SOLDOUT[p.buy] ? ' · 일시품절' : '') + ' <span aria-hidden="true">↗</span></a></li>';
   }).join('');
 
   return '' +
