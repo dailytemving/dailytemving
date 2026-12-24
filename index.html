@@ -146,6 +146,7 @@
   .badge{font-size:12px;font-weight:600;color:var(--green);background:var(--green-soft);border-radius:5px;padding:2px 7px;line-height:1.5}
   .badge--soldout{color:var(--sale);background:#FBECE8}
   .badge--stock{color:#7A5B1E;background:#FBF4E3}
+  .badge--sugar{color:#8A3B12;background:#FBF0E6}
   .reviews{font-size:13px;color:var(--muted)}
 
   /* ── 상단 추천 (가로 스크롤) ── */
@@ -343,8 +344,8 @@
 
   <header class="head">
     <div class="head__meta">
-      <span class="num">2026. 12. 23</span>
-      <span>레시피 <b class="num" id="recipeHeadCount">12</b> · 육아·선물 <b class="num" id="totalCount">24</b></span>
+      <span class="num">2026. 12. 24</span>
+      <span>레시피 <b class="num" id="recipeHeadCount">12</b> · 육아·선물 <b class="num" id="totalCount">40</b></span>
     </div>
     <h1 class="logo">데일리<em>템빙</em></h1>
     <p class="lede">7세 엄마의 육아템·선물·나들이·집밥 기록</p>
@@ -395,13 +396,13 @@
 </noscript>
 <script>
 /* =====================================================================
-   데일리템빙 v5 — 육아템·선물(금액대 필터 5개) · 아이랑 갈 곳 · 집밥 레시피 3탭
+   데일리템빙 v5 — 육아템·선물(금액대·테마 필터 6개) · 아이랑 갈 곳 · 집밥 레시피 3탭
    GA4: tab_view(메인 탭 + 금액대 필터 + 레시피 재료 필터) / coupang_click
    쿠파스 링크: 파트너스 '간편 링크' 채널 dailytemving
    ===================================================================== */
 
 /* ── 상품 데이터 ──
-   화면에는 PRODUCTS.kids 37종만 그립니다. living·diet·beauty는 이번 개편에서
+   화면에는 PRODUCTS.kids 40종만 그립니다. living·diet·beauty는 이번 개편에서
    화면에서 뺐지만 데이터는 지우지 않고 그대로 두었습니다.
    금액은 정확한 원 단위 대신 가격대(band)만 씁니다 — 쿠팡 가격이 수시로 바뀌어
    옛 금액·할인율을 그대로 노출하면 소비자 오인·표시광고 문제가 될 수 있어서입니다.
@@ -414,7 +415,13 @@
    soldout:true는 '일시품절' 배지(플라스틱 구슬 접시 4개 옵션, 12-21 확인), stockNote는 재고 경고 문구
    (톰토미 '단 3개 남음', 12-20 확인)를 카드·상단 추천에 함께 표시합니다.
    화면에 안 나오는 living·diet·beauty는 마지막으로 확인한 가격 기준입니다.
-   xmas:true는 상단 '크리스마스 추천템'과 필터 칩에 함께 노출됩니다. */
+   xmas:true는 상단 '크리스마스 추천템'과 필터 칩에 함께 노출됩니다.
+   juice:true는 상단 '저당 주스' 스트립과 필터 칩에 함께 노출되고, sugar는 1팩 당류 표시입니다.
+   2026-12-24 신규 3종(저당 주스 — 당류 10g 미만·무감미료, reports/2026-12-24/links-apple-juice-5.md):
+   자연해답 CCA만 가격대 l23·후기 1,061(로우차트 12-24 기준) 확인. 비요미·네니아는 쿠팡 페이지 차단으로
+   가격대·후기·배송 조건 미확인 → band·reviews 없이 두고 '가격은 쿠팡에서 확인'으로 표시(noShip:true).
+   자연해답도 배송 표기가 추적 사이트마다 갈려(로켓배송 vs 판매자로켓) 배지 없이 둡니다.
+   네니아 이미지는 같은 제품의 일반 국산 배즙 버전 포장 사진이라 note에 밝혔습니다. */
 const BANDS = {
   u10:  { label:'1만 원 이하', filters:['under10'] },
   l12:  { label:'1~2만 원대',  filters:['mid'] },
@@ -506,6 +513,22 @@ const PRODUCTS = {
       img:'img/beauty_aclear.png', url:'https://link.coupang.com/a/iFV1Fto0oS' }
   ],
   kids: [
+    /* ── 2026-12-24 신규 3종 (저당 주스 · 당류 10g 미만·무감미료) ── */
+    { name:'자연해답 유기농 CCA주스 NFC, 100ml, 30포',
+      hook:'1팩 당류 6g, 사과·당근·양배추를 물 없이 그대로 짠 유기농 CCA주스',
+      note:'유기농 사과 40%·당근 40%·양배추 20%를 NFC로 착즙했어요. 100ml 한 포 32kcal·당류 6g, 30포 1박스 구성이에요. 메밀·땅콩·대두·복숭아·토마토·호두 등을 쓰는 시설에서 제조한다고 표시돼 있어 라벨을 확인하세요.',
+      band:'l23', reviews:1061, juice:true, sugar:'당류 6g', noShip:true,
+      img:'img/kids_jayeon_cca.jpg', url:'https://link.coupang.com/a/jKjHkdNaFg'},
+    { name:'비요미 국산 사과즙, 80ml',
+      hook:'1팩 당류 7g, 국산 사과 99.9%에 비타민C만 더한 80ml 미니 사과즙',
+      note:'국산 사과착즙액 99.9%와 비타민C가 전부예요. 80ml 한 팩 35kcal·당류 7g으로 셋 중 당류가 제일 낮아요. 알류·우유·대두·밀·복숭아·아황산류 등을 쓰는 같은 시설에서 만든다고 표시돼 있어 라벨을 확인하세요.',
+      reviews:null, juice:true, sugar:'당류 7g', noShip:true,
+      img:'img/kids_biyomi_apple.jpg', url:'https://link.coupang.com/a/jKjqIT3AzY'},
+    { name:'네니아 유기농배 100% 착즙주스, 100ml',
+      hook:'1팩 당류 8g, 국산 유기농 배 100%를 그대로 착즙한 100ml 배즙',
+      note:'국산 유기농 배 100%를 NFC로 착즙했어요. 100ml 한 팩 44kcal·당류 8g. 사진은 같은 제품의 일반 국산 배즙 포장(당류 9.5g)이라 유기농 인증 라벨은 다를 수 있어요.',
+      reviews:null, juice:true, sugar:'당류 8g', noShip:true,
+      img:'img/kids_nenia_pear.jpg', url:'https://link.coupang.com/a/jKjDjI0AwK'},
     /* ── 2026-12-23 신규 13종 (크리스마스·연말 + 육아·먹거리) ── */
     { name:'크리스마스 가랜드 루돌프 트리 홈 파티 소품 장식, 1개',
       hook:'벽에 걸면 크리스마스 끝, 루돌프와 트리가 한 줄에',
@@ -1048,9 +1071,10 @@ const TABS = {
   recipe: { label:'집밥 레시피' }
 };
 
-/* ── 금액대·상황 필터 6개 ── */
+/* ── 금액대·테마 필터 7개 (전체 + 저당 주스·크리스마스 추천·금액대 3·입학준비) ── */
 const FILTERS = [
   { key:'all',     label:'전체',            sub:'생일·답례품·입학준비까지 한 번에' },
+  { key:'juice',   label:'저당 주스',        sub:'당류 10g 미만·무감미료, 1팩 100% 착즙(NFC) 3종만 골랐어요' },
   { key:'xmas',    label:'크리스마스 추천',  sub:'홈파티 세팅부터 산타 선물까지, 12월에 새로 담은 것' },
   { key:'under10', label:'1만 이하 선물',   sub:'친구 생일 답례품, 부담 없는 선' },
   { key:'mid',     label:'1~3만 생일선물',  sub:'생일선물 단골, 실패가 제일 적은 구간' },
@@ -1148,8 +1172,10 @@ let currentFilter = 'all';   /* 탭 1 안의 금액대·상황 필터 */
 
 /* ───────────────────── 탭 1: 상품 리스트 ───────────────────── */
 /* 상품의 가격대와 필터 소속 — 가격대 하나로 필터·라벨이 같이 정해져 엇갈리지 않습니다 */
-function bandOf(p){ return BANDS[p.band] || BANDS.u10; }
-function filtersOf(p){ return (BANDS[p.band] || BANDS.u10).filters.concat(p.xmas ? ['xmas'] : [], p.school ? ['school'] : []); }
+/* band가 없는 상품(가격대 미확인)은 가격대 필터에 넣지 않고, 필터 칩은 juice 같은 테마 플래그로만 붙습니다 */
+function bandOf(p){ return BANDS[p.band] || null; }
+function bandLabel(p){ return bandOf(p) ? bandOf(p).label : ''; }
+function filtersOf(p){ return (bandOf(p) ? bandOf(p).filters : []).concat(p.xmas ? ['xmas'] : [], p.school ? ['school'] : [], p.juice ? ['juice'] : []); }
 
 function itemsFor(key){
   if (key === 'all') return PRODUCTS.kids;
@@ -1165,18 +1191,19 @@ function filterOf(key){
 function dealHTML(p, idx){
   return '' +
   '<a class="deal" href="' + esc(p.url) + '" target="_blank" rel="nofollow sponsored noopener" ' +
-     'data-item="' + esc(p.name) + '" data-cat="' + esc(filterOf(currentFilter).label) + '" data-band="' + esc(bandOf(p).label) + '">' +
+     'data-item="' + esc(p.name) + '" data-cat="' + esc(filterOf(currentFilter).label) + '" data-band="' + esc(bandLabel(p)) + '">' +
     '<img class="deal__img" src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="' + (idx === 0 ? 'eager' : 'lazy') + '" decoding="async">' +
     '<span class="deal__body">' +
       '<span class="deal__name">' + esc(p.name) + '</span>' +
       '<span class="deal__hook">' + esc(p.hook) + '</span>' +
       (p.note ? '<span class="deal__note">' + esc(p.note) + '</span>' : '') +
       '<span class="deal__meta">' +
-        '<span class="price">' + esc(bandOf(p).label) + '</span>' +
-        '<span class="badge">' + (p.rocket ? '로켓배송' : (p.ship || '무료배송')) + '</span>' +
+        '<span class="price">' + esc(bandLabel(p) || '가격은 쿠팡에서 확인') + '</span>' +
+        (p.sugar ? '<span class="badge badge--sugar">' + esc(p.sugar) + '</span>' : '') +
+        (p.noShip ? '' : '<span class="badge">' + (p.rocket ? '로켓배송' : (p.ship || '무료배송')) + '</span>') +
         (p.soldout ? '<span class="badge badge--soldout">일시품절</span>' : '') +
         (p.stockNote ? '<span class="badge badge--stock">' + esc(p.stockNote) + '</span>' : '') +
-        '<span class="reviews num">후기 ' + count(p.reviews) + '</span>' +
+        (p.reviews != null ? '<span class="reviews num">후기 ' + count(p.reviews) + '</span>' : '') +
       '</span>' +
     '</span>' +
   '</a>';
@@ -1211,35 +1238,47 @@ function giftsPanelHTML(){
   }).join('');
   return '' +
     '<h2 class="sr-only">' + esc(TABS.gifts.label) + '</h2>' +
-    '<p class="panel__lead">7세 딸 키우며 고른 ' + PRODUCTS.kids.length + '개. 크리스마스 추천템부터 금액대별로 눌러서 바로 보세요.</p>' +
+    '<p class="panel__lead">7세 딸 키우며 고른 ' + PRODUCTS.kids.length + '개. 이번 주 테마 저당 주스·크리스마스 추천템부터 금액대별로 눌러서 바로 보세요.</p>' +
     featuredHTML() +
     '<div class="chips" role="group" aria-label="금액대·상황 필터">' + chips + '</div>' +
     noticeHTML() +
-    '<p class="price-note">가격대는 12월 23일 확인 기준이에요. 일부 상품은 쿠팡 가격이 자주 바뀌어 실제 가격과 다를 수 있어요. 실시간 가격과 할인 혜택은 쿠팡 상품 페이지에서 확인해 주세요.</p>' +
+    '<p class="price-note">가격대는 12월 24일 확인 기준이에요. 일부 상품은 쿠팡 가격이 자주 바뀌어 실제 가격과 다를 수 있어요. 실시간 가격·배송 조건과 할인 혜택은 쿠팡 상품 페이지에서 확인해 주세요.</p>' +
     '<div class="deal-list__head" id="dealHead">' + dealHeadHTML(f, items) + '</div>' +
     '<div id="dealList">' + dealListHTML(items) + '</div>';
 }
 
-/* 상단 추천: 이번 주 새로 담은 크리스마스 추천템 (가로 스크롤) */
-function featuredHTML(){
-  const items = PRODUCTS.kids.filter(function (p){ return p.xmas; });
+/* 상단 테마 스트립: 이번 주 테마를 가로 스크롤로 먼저 보여줍니다.
+   저당 주스(juice) → 크리스마스 추천템(xmas) 순서로, 쓰레드에서 온 방문자가 3종을 바로 찾도록 맨 위에 둡니다. */
+function stripHTML(items, opts){
   if (!items.length) return '';
-  return '<section class="feat" aria-label="크리스마스 추천템">' +
+  return '<section class="feat" aria-label="' + esc(opts.aria) + '">' +
     '<div class="feat__head">' +
-      '<h3 class="feat__title">크리스마스 추천템<em class="num">' + items.length + '</em></h3>' +
-      '<p class="feat__sub">홈파티 세팅부터 산타 선물까지, 이번 주 새로 담은 것만 모았어요</p>' +
+      '<h3 class="feat__title">' + esc(opts.title) + '<em class="num">' + items.length + '</em></h3>' +
+      '<p class="feat__sub">' + esc(opts.sub) + '</p>' +
     '</div>' +
     '<div class="feat__row">' +
       items.map(function (p){
+        const meta = (p.sugar ? p.sugar + ' · ' : '') + (bandLabel(p) || '가격은 쿠팡에서 확인');
         return '<a class="feat__card" href="' + esc(p.url) + '" target="_blank" rel="nofollow sponsored noopener" ' +
-          'data-item="' + esc(p.name) + '" data-cat="크리스마스 추천" data-band="' + esc(bandOf(p).label) + '">' +
+          'data-item="' + esc(p.name) + '" data-cat="' + esc(opts.cat) + '" data-band="' + esc(bandLabel(p)) + '">' +
           '<img class="feat__img" src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' +
           '<span class="feat__name">' + esc(p.name) + '</span>' +
-          '<span class="feat__price">' + esc(bandOf(p).label) + (p.soldout ? ' · 일시품절' : '') + (p.stockNote ? ' · 재고 소량' : '') + '</span>' +
+          '<span class="feat__price">' + esc(meta) + (p.soldout ? ' · 일시품절' : '') + (p.stockNote ? ' · 재고 소량' : '') + '</span>' +
         '</a>';
       }).join('') +
     '</div>' +
   '</section>';
+}
+
+function featuredHTML(){
+  return stripHTML(PRODUCTS.kids.filter(function (p){ return p.juice; }), {
+      title:'저당 주스', aria:'저당 주스 3종', cat:'저당 주스',
+      sub:'당류 10g 미만·무감미료, 1팩 100% 착즙(NFC) 3종. 매일 한 포씩 들고 다니기 좋아요'
+    }) +
+    stripHTML(PRODUCTS.kids.filter(function (p){ return p.xmas; }), {
+      title:'크리스마스 추천템', aria:'크리스마스 추천템', cat:'크리스마스 추천',
+      sub:'홈파티 세팅부터 산타 선물까지, 이번 주 새로 담은 것만 모았어요'
+    });
 }
 
 /* ───────────────────── 탭 2: 아이랑 갈 곳 ───────────────────── */
