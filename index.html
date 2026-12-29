@@ -96,9 +96,80 @@
   .tab[aria-selected="true"]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--ink)}
   .tab:focus-visible{outline:2px solid var(--green);outline-offset:-3px;border-radius:6px}
 
+  /* ── 아이랑 갈 곳 탭만 포인트 컬러 강조 ── */
+  .tab--places{background:#EAF2E8;color:#1E4631;font-weight:700}
+  .tab--places + .tab{border-left-color:#D7E5D4}
+  .tab--places[aria-selected="true"]{background:#1E4631;color:#fff;font-weight:800}
+  .tab--places[aria-selected="true"]::after{display:none}
+  .tab--places[aria-selected="true"]:focus-visible{outline-color:#fff}
+  .tab.tab--places .tab__n{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:20px;padding:1px 6px;margin-left:5px;border-radius:999px;
+    background:#1E4631;color:#fff;font-size:11px;font-weight:700;line-height:1.3;
+  }
+  .tab.tab--places[aria-selected="true"] .tab__n{background:rgba(255,255,255,.22);color:#fff}
+
   /* ── 패널 ── */
   .panel{padding:0 20px 30px}
   .panel__lead{margin:0;padding:15px 0 0;font-size:14px;line-height:1.55;color:var(--sub)}
+
+  /* ── 아이랑 갈 곳: 주간 체험·예약 보드 (wk-) ── */
+  .wk{margin:16px 0 0}
+  .wk-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--cream)}
+  .wk-bar__title{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35}
+  .wk-bar__sub{font-size:12px;color:var(--sub);margin-top:2px;word-break:keep-all}
+  .wk-bar__sub b{font-weight:600;white-space:nowrap}
+  .wk-bar__badge{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--green);background:var(--green-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .wk-seg{display:flex;gap:6px;margin:14px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .wk-seg::-webkit-scrollbar{display:none}
+  .wk-chip{
+    appearance:none;font:inherit;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+    padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    font-size:13.5px;line-height:1.3;font-weight:500;color:var(--sub);letter-spacing:-.02em;
+  }
+  .wk-chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+  .wk-chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .wk-subfilters{display:flex;align-items:center;gap:14px;margin:11px 2px 0;font-size:12.5px;color:var(--sub)}
+  .wk-subfilters label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+  .wk-subfilters input{accent-color:var(--green);width:14px;height:14px;margin:0}
+  .wk-sec-head{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 10px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
+  .wk-sec-title{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.025em}
+  .wk-sec-count{font-size:12px;color:var(--muted);font-weight:600}
+  .wk-alerts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .wk-alert{display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .wk-alert__date{flex:0 0 auto;width:58px;text-align:center;padding:5px 4px;border-radius:8px;background:var(--cream);font-size:12px;font-weight:700;color:var(--green);line-height:1.25}
+  .wk-alert__date span{display:block;font-size:11px;font-weight:600;color:var(--sub)}
+  .wk-alert__body{flex:1;min-width:0}
+  .wk-alert__name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.4}
+  .wk-alert__desc{font-size:12px;color:var(--sub);margin-top:2px;line-height:1.45}
+  .wk-alert__btn{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--green);text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+  .wk-list{list-style:none;margin:0;padding:0}
+  .wk-row{padding:15px 0;border-bottom:1px solid var(--line2)}
+  .wk-row:last-child{border-bottom:0}
+  .wk-row__top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .wk-row__title{margin:0;font-size:15px;font-weight:700;color:var(--ink);line-height:1.35}
+  .wk-row__loc{font-size:12px;color:var(--muted);font-weight:500;margin-left:5px}
+  .wk-row__price{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-soft);padding:2px 8px;border-radius:5px;white-space:nowrap}
+  .wk-row__price--paid{color:#7A5B1E;background:#FBF4E3}
+  .wk-row__badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .wk-tag{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--cream);color:var(--sub);border:1px solid var(--line2)}
+  .wk-tag--req{color:var(--sale);background:#FBECE8;border-color:#F3D6CE}
+  .wk-tag--ok{color:var(--green);background:var(--green-soft);border-color:#DCE7DA}
+  .wk-row__meta{margin:7px 0 0;font-size:12.5px;color:var(--sub);line-height:1.5;word-break:keep-all}
+  .wk-row__foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+  .wk-row__rule{font-size:12px;color:var(--muted);word-break:keep-all}
+  .wk-row__link{flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--green);text-decoration:none;padding:5px 11px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+  .wk-row__link:hover{border-color:var(--green)}
+  .wk-sites{display:grid;gap:8px}
+  .wk-site{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:#fff}
+  .wk-site__name{font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}
+  .wk-site__desc{font-size:12px;color:var(--sub);margin-top:2px;line-height:1.45;word-break:keep-all}
+  .wk-site__go{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--green);white-space:nowrap}
+  .wk-empty{margin:0;padding:16px 0;font-size:13px;color:var(--muted)}
+  .wk-note{margin:12px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+  .wk-sec--saved{margin-top:22px}
+  .wk-sec--saved .panel__lead{padding-top:12px}
+  .wk-hide{display:none!important}
 
   /* ── 금액대·상황 필터 칩 ── */
   .chips{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 0}
@@ -344,7 +415,7 @@
 
   <header class="head">
     <div class="head__meta">
-      <span class="num">2026. 12. 24</span>
+      <span class="num">2026. 12. 29</span>
       <span>레시피 <b class="num" id="recipeHeadCount">12</b> · 육아·선물 <b class="num" id="totalCount">40</b></span>
     </div>
     <h1 class="logo">데일리<em>템빙</em></h1>
@@ -354,7 +425,7 @@
   <!-- 메인 탭 3개 (타이틀 바로 아래) -->
   <div class="tabs" role="tablist" aria-label="메인 메뉴">
     <button class="tab" role="tab" data-tab="gifts" aria-selected="true" aria-controls="panel">육아템·선물</button>
-    <button class="tab" role="tab" data-tab="places" aria-selected="false" aria-controls="panel">아이랑 갈 곳<span class="tab__n num" id="placeCount"></span></button>
+    <button class="tab tab--places" role="tab" data-tab="places" aria-selected="false" aria-controls="panel">아이랑 갈 곳<span class="tab__n num" id="placeCount"></span></button>
     <button class="tab" role="tab" data-tab="recipe" aria-selected="false" aria-controls="panel">집밥 레시피<span class="tab__n num" id="recipeCount"></span></button>
   </div>
 
@@ -1372,11 +1443,237 @@ function placeHTML(p){
     '</article>';
 }
 
+/* ── 아이랑 갈 곳: 주간 체험·예약 보드 (매주 월요일 갱신, 2026.12.29 기준) ── */
+const WEEKLY = {
+  updated: '2026.12.29',
+  alerts: [
+    { date:'12/30', time:'10:00', name:'서울하수도과학관 〈모두 안녕하수?〉', desc:'21년생 이전 유아 동반 가족 · 무료 · 선착순', url:'https://yeyak.seoul.go.kr' },
+    { date:'매일', time:'00:00', name:'국립중앙박물관 어린이박물관', desc:'관람일 14일 전 자정 오픈 · 무료 · 현장발권 X', url:'https://www.museum.go.kr/MUSEUM/contents/M0104010000.do' },
+    { date:'매일', time:'09:00', name:'국립민속박물관 어린이박물관', desc:'2주 뒤 날짜 오픈 · 무료 (경복궁 별도)', url:'https://www.nfm.go.kr/kids/nfmkid/exhibition/selectReserveView.do' },
+    { date:'3일 전', time:'21:00', name:'국립과천과학관 유아체험관', desc:'미취학 전용 · 무료 (상설권 어른 4,000원)', url:'https://www.sciencecenter.go.kr/edu/user/index.do' }
+  ],
+  programs: [
+    {
+      name:'북서울미술관 〈배낭 탐험가!〉', loc:'노원', price:'무료', free:true, preschool:true,
+      reserve:'현장 접수', tag:'ok',
+      desc:'만 3세~초등(보호자 동반) · 전시 연계 교구 배낭 대여 자율 탐험 (~2/26 화~금, 주말 제외)',
+      rule:'1층 안내데스크 · 보호자 신분증 지참',
+      url:'https://sema.seoul.go.kr/kr/whatson/education/detail?acadmyEeNo=1613637'
+    },
+    {
+      name:'서울하수도과학관 〈모두 안녕하수?〉', loc:'성동', price:'무료', free:true, preschool:true,
+      reserve:'사전 예약', tag:'req',
+      desc:'2021년 이전 출생 유아 동반 가족 · 주말 오전 체험 교육',
+      rule:'12/30(수) 10:00 공공서비스예약 선착순',
+      url:'https://yeyak.seoul.go.kr'
+    },
+    {
+      name:'강서구 가양도서관 그림책 쏙쏙', loc:'강서', price:'무료', free:true, preschool:true,
+      reserve:'대기 접수', tag:'ok',
+      desc:'유아·어린이 대상 1월 문해력 그림책 프로그램 (1/2 토 14:00)',
+      rule:'강서구립도서관 누리집 온라인 신청',
+      url:'https://culturepick.co.kr/r/%EC%84%9C%EC%9A%B8-%EA%B0%95%EC%84%9C%EA%B5%AC/%EC%95%84%EC%9D%B4/'
+    },
+    {
+      name:'서대문자연사박물관 과학도구 대여', loc:'서대문', price:'25,000원/가족', free:false, preschool:false,
+      reserve:'초등 대상', tag:'',
+      desc:'초등학생 포함 6가족 · 현미경/망원경 교육 후 4주간 대여 (1/16 토)',
+      rule:'1/5(화) 11:00 홈페이지 선착순',
+      url:'https://namu.sdm.go.kr/web/main/contents/totalreservation_booking'
+    }
+  ],
+  museums: [
+    {
+      name:'국립중앙박물관 어린이박물관', loc:'용산', price:'무료', free:true, preschool:true,
+      reserve:'14일 전 0시 필수', tag:'req',
+      desc:'5~9세 주 대상 역사·문화 체험전시 · 36개월 미만도 인원 포함',
+      rule:'20분 지각 자동취소·노쇼 60일 제한 · 월 개관',
+      url:'https://www.museum.go.kr/MUSEUM/contents/M0104010000.do'
+    },
+    {
+      name:'서울상상나라', loc:'광진', price:'각 4,000원', free:false, preschool:true,
+      reserve:'2주 전 0시 권장', tag:'req',
+      desc:'36개월 이상 어린이·성인 동일 (서울 다둥이 무료) · 복합 신체·예술 체험',
+      rule:'월 휴관 · 여벌옷/방수가운 개별 지참',
+      url:'https://www.seoulchildrensmuseum.org/reservation/individualregistration.do'
+    },
+    {
+      name:'국립어린이과학관', loc:'종로 혜화', price:'2,000원 / 유아 무료', free:true, preschool:true,
+      reserve:'14일 전 0시 필수', tag:'req',
+      desc:'상설전시 6세 이하 무료 · 천체투영관·빛놀이터 별도(1,000~1,500원)',
+      rule:'주차장 없음(대중교통) · 월 휴관',
+      url:'https://www.sciencecenter.go.kr/csc/reserve/reserve-guide'
+    },
+    {
+      name:'국립과천과학관', loc:'과천', price:'4,000원 / 7세 미만 무료', free:true, preschool:true,
+      reserve:'상설X / 유아관O', tag:'ok',
+      desc:'상설 현장 발권 가능 · 유아체험관 3일 전 21:00, 투영관 14일 전 10:00',
+      rule:'주차 5,000원(다자녀 50%) · 월 휴관',
+      url:'https://www.sciencecenter.go.kr/edu/user/index.do'
+    },
+    {
+      name:'경기도어린이박물관', loc:'용인 기흥', price:'4,000원', free:false, preschool:true,
+      reserve:'주말 100% 필수', tag:'req',
+      desc:'첫·셋째 주말 무료 · 경기도민·다자녀 50% 할인 · 〈모두의 식탁〉 운영',
+      rule:'7일 전 오픈 · 노쇼 6개월 제한 · 월 휴관',
+      url:'https://gcm.ggcf.kr/'
+    }
+  ],
+  sites: [
+    { name:'서울시 공공서비스예약', desc:'시립·구립 박물관, 과학관, 키움센터 체험·강연', url:'https://yeyak.seoul.go.kr' },
+    { name:'에버러닝 (서울교육청)', desc:'강서·어린이도서관 독서교실·강연·영화상영', url:'https://everlearning.sen.go.kr' },
+    { name:'컬처픽 강서구', desc:'강서구 도서관·문화센터 아이 강좌 실시간 모아보기', url:'https://culturepick.co.kr/r/%EC%84%9C%EC%9A%B8-%EA%B0%95%EC%84%9C%EA%B5%AC/%EC%95%84%EC%9D%B4/' }
+  ]
+};
+
+const WEEKLY_FILTERS = [
+  { key:'all',     label:'전체' },
+  { key:'program', label:'체험·교육·강연' },
+  { key:'museum',  label:'박물관·과학관' },
+  { key:'sites',   label:'예약 사이트 모음' }
+];
+let wkFilter = 'all';
+let wkOnlyP = false;   /* 만 5세(미취학)만 */
+let wkOnlyF = false;   /* 무료만 보기 */
+
+function wkItems(list){
+  return list.filter(function (it){ return (!wkOnlyP || it.preschool) && (!wkOnlyF || it.free); });
+}
+
+function wkTagClass(k){
+  return 'wk-tag' + (k === 'ok' ? ' wk-tag--ok' : (k === 'req' ? ' wk-tag--req' : ''));
+}
+
+function wkRowHTML(it){
+  return '' +
+    '<li class="wk-row">' +
+      '<div class="wk-row__top">' +
+        '<h3 class="wk-row__title">' + esc(it.name) + '<span class="wk-row__loc">' + esc(it.loc) + '</span></h3>' +
+        '<span class="wk-row__price' + (it.free ? '' : ' wk-row__price--paid') + '">' + esc(it.price) + '</span>' +
+      '</div>' +
+      '<div class="wk-row__badges">' +
+        '<span class="' + wkTagClass(it.tag) + '">' + esc(it.reserve) + '</span>' +
+        (it.preschool ? '<span class="wk-tag">만 5세 가능</span>' : '<span class="wk-tag">초등 권장</span>') +
+      '</div>' +
+      '<p class="wk-row__meta">' + esc(it.desc) + '</p>' +
+      '<div class="wk-row__foot">' +
+        '<span class="wk-row__rule">' + esc(it.rule) + '</span>' +
+        '<a class="wk-row__link" href="' + esc(it.url) + '" target="_blank" rel="noopener">예약 ↗</a>' +
+      '</div>' +
+    '</li>';
+}
+
+function wkListHTML(list){
+  if (!list.length) return '<li class="wk-empty">조건에 맞는 곳이 없어요. 토글을 하나만 꺼보세요.</li>';
+  return list.map(wkRowHTML).join('');
+}
+
+function weeklyBoardHTML(){
+  const on = function (cond){ return cond ? '' : ' wk-hide'; };
+  const programs = wkItems(WEEKLY.programs);
+  const museums = wkItems(WEEKLY.museums);
+  return '' +
+    '<div class="wk" id="wkBoard">' +
+      '<div class="wk-bar">' +
+        '<div>' +
+          '<div class="wk-bar__title">서울·근교 전시·과학관·체험 주간 보드</div>' +
+          '<div class="wk-bar__sub">매주 월요일 오전 업데이트 · 최신 <b class="num">' + esc(WEEKLY.updated) + ' 기준</b></div>' +
+        '</div>' +
+        '<span class="wk-bar__badge">주 1회 갱신</span>' +
+      '</div>' +
+      '<div class="wk-seg" role="group" aria-label="분류 필터">' +
+        WEEKLY_FILTERS.map(function (f){
+          return '<button class="wk-chip" type="button" data-wk-filter="' + f.key + '" aria-pressed="' + (f.key === wkFilter) + '">' + esc(f.label) + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div class="wk-subfilters">' +
+        '<label><input type="checkbox" id="wkOnlyPreschool"' + (wkOnlyP ? ' checked' : '') + '> 만 5세(미취학)만</label>' +
+        '<label><input type="checkbox" id="wkOnlyFree"' + (wkOnlyF ? ' checked' : '') + '> 무료만 보기</label>' +
+      '</div>' +
+      '<section id="wkSecAlerts"' + on(wkFilter === 'all') + '>' +
+        '<div class="wk-sec-head">' +
+          '<h2 class="wk-sec-title">이번 주 예약 오픈 일정</h2>' +
+          '<span class="wk-sec-count num">' + WEEKLY.alerts.length + '건</span>' +
+        '</div>' +
+        '<ul class="wk-alerts">' + WEEKLY.alerts.map(function (a){
+          return '<li class="wk-alert">' +
+            '<div class="wk-alert__date num">' + esc(a.date) + '<span>' + esc(a.time) + '</span></div>' +
+            '<div class="wk-alert__body">' +
+              '<div class="wk-alert__name">' + esc(a.name) + '</div>' +
+              '<div class="wk-alert__desc">' + esc(a.desc) + '</div>' +
+            '</div>' +
+            '<a class="wk-alert__btn" href="' + esc(a.url) + '" target="_blank" rel="noopener">예약 ↗</a>' +
+          '</li>';
+        }).join('') + '</ul>' +
+      '</section>' +
+      '<section id="wkSecProgram"' + on(wkFilter === 'all' || wkFilter === 'program') + '>' +
+        '<div class="wk-sec-head">' +
+          '<h2 class="wk-sec-title">체험·교육·강연 프로그램</h2>' +
+          '<span class="wk-sec-count num" id="wkCountProgram">' + programs.length + '곳</span>' +
+        '</div>' +
+        '<ul class="wk-list" id="wkListProgram">' + wkListHTML(programs) + '</ul>' +
+      '</section>' +
+      '<section id="wkSecMuseum"' + on(wkFilter === 'all' || wkFilter === 'museum') + '>' +
+        '<div class="wk-sec-head">' +
+          '<h2 class="wk-sec-title">서울·근교 박물관·과학관</h2>' +
+          '<span class="wk-sec-count num" id="wkCountMuseum">' + museums.length + '곳</span>' +
+        '</div>' +
+        '<ul class="wk-list" id="wkListMuseum">' + wkListHTML(museums) + '</ul>' +
+      '</section>' +
+      '<section id="wkSecSites"' + on(wkFilter === 'all' || wkFilter === 'sites') + '>' +
+        '<div class="wk-sec-head">' +
+          '<h2 class="wk-sec-title">자주 보는 예약 사이트</h2>' +
+          '<span class="wk-sec-count num">' + WEEKLY.sites.length + '곳</span>' +
+        '</div>' +
+        '<div class="wk-sites">' + WEEKLY.sites.map(function (s){
+          return '<a class="wk-site" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
+            '<div>' +
+              '<div class="wk-site__name">' + esc(s.name) + '</div>' +
+              '<div class="wk-site__desc">' + esc(s.desc) + '</div>' +
+            '</div>' +
+            '<span class="wk-site__go">바로가기 ↗</span>' +
+          '</a>';
+        }).join('') + '</div>' +
+      '</section>' +
+      '<p class="wk-note">운영시간·휴관·요금은 기관 사정으로 바뀔 수 있으니 출발 전 공식 누리집을 확인해 주세요.</p>' +
+    '</div>';
+}
+
+function applyWeeklyBoard(){
+  const root = $('#wkBoard');
+  if (!root) return;
+  const toggle = function (id, show){
+    const el = $(id, root);
+    if (el) el.classList.toggle('wk-hide', !show);
+  };
+  const saved = $('#wkSecSaved');
+  if (saved) saved.classList.toggle('wk-hide', wkFilter !== 'all');
+  toggle('#wkSecAlerts', wkFilter === 'all');
+  toggle('#wkSecProgram', wkFilter === 'all' || wkFilter === 'program');
+  toggle('#wkSecMuseum', wkFilter === 'all' || wkFilter === 'museum');
+  toggle('#wkSecSites', wkFilter === 'all' || wkFilter === 'sites');
+  const programs = wkItems(WEEKLY.programs);
+  const museums = wkItems(WEEKLY.museums);
+  const lp = $('#wkListProgram', root), lm = $('#wkListMuseum', root);
+  if (lp) lp.innerHTML = wkListHTML(programs);
+  if (lm) lm.innerHTML = wkListHTML(museums);
+  const cp = $('#wkCountProgram', root), cm = $('#wkCountMuseum', root);
+  if (cp) cp.textContent = programs.length + '곳';
+  if (cm) cm.textContent = museums.length + '곳';
+}
+
 function placesPanelHTML(){
   return '' +
     '<h2 class="sr-only">' + esc(TABS.places.label) + '</h2>' +
-    '<p class="panel__lead">7세랑 가기 좋아 보여 담아둔 ' + PLACES.length + '곳. 운영시간·휴무는 방문 전에 한 번 더 확인하세요.</p>' +
-    '<div class="places">' + PLACES.map(placeHTML).join('') + '</div>';
+    weeklyBoardHTML() +
+    '<section class="wk-sec wk-sec--saved' + (wkFilter === 'all' ? '' : ' wk-hide') + '" id="wkSecSaved">' +
+      '<div class="wk-sec-head">' +
+        '<h2 class="wk-sec-title">담아둔 나들이 곳</h2>' +
+        '<span class="wk-sec-count num">' + PLACES.length + '곳</span>' +
+      '</div>' +
+      '<p class="panel__lead">7세랑 가기 좋아 보여 담아둔 ' + PLACES.length + '곳. 운영시간·휴무는 방문 전에 한 번 더 확인하세요.</p>' +
+      '<div class="places">' + PLACES.map(placeHTML).join('') + '</div>' +
+    '</section>';
 }
 
 /* ───────────────────── 탭 3: 집밥 레시피 ───────────────────── */
@@ -1501,6 +1798,38 @@ document.addEventListener('click', function (e){
   currentFilter = key;
   refreshDeals();
   trackTab(filterOf(key).label, 'gifts_' + key, 'filter');
+}, false);
+
+/* ───────────────────── 아이랑 갈 곳: 주간 보드 필터 ───────────────────── */
+function trackWeeklyFilter(){
+  gtagEvent('tab_view', {
+    tab_name: '주간보드 ' + (WEEKLY_FILTERS.filter(function (f){ return f.key === wkFilter; })[0] || WEEKLY_FILTERS[0]).label,
+    tab_key: 'places_wk_' + wkFilter,
+    tab_level: 'filter',
+    only_preschool: wkOnlyP,
+    only_free: wkOnlyF
+  });
+}
+
+document.addEventListener('click', function (e){
+  const chip = e.target.closest('[data-wk-filter]');
+  if (!chip) return;
+  const key = chip.dataset.wkFilter;
+  if (!WEEKLY_FILTERS.some(function (f){ return f.key === key; }) || key === wkFilter) return;
+  wkFilter = key;
+  $$('[data-wk-filter]').forEach(function (b){
+    b.setAttribute('aria-pressed', String(b.dataset.wkFilter === wkFilter));
+  });
+  applyWeeklyBoard();
+  trackWeeklyFilter();
+}, false);
+
+document.addEventListener('change', function (e){
+  if (e.target && e.target.id === 'wkOnlyPreschool') wkOnlyP = e.target.checked;
+  else if (e.target && e.target.id === 'wkOnlyFree') wkOnlyF = e.target.checked;
+  else return;
+  applyWeeklyBoard();
+  trackWeeklyFilter();
 }, false);
 
 /* ───────────────────── 집밥 레시피: 냉장고 재료 필터 ───────────────────── */
@@ -1678,7 +2007,7 @@ document.addEventListener('keydown', function (e){
 
 /* 헤더 카운터는 실제 데이터 수로 맞춥니다 */
 $('#totalCount').textContent = PRODUCTS.kids.length;
-$('#placeCount').textContent = PLACES.length;
+$('#placeCount').textContent = PLACES.length + WEEKLY.programs.length + WEEKLY.museums.length;
 $('#recipeCount').textContent = RECIPES.length;
 $('#recipeHeadCount').textContent = RECIPES.length;
 
