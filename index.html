@@ -129,8 +129,8 @@
   }
   .wk-chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
   .wk-chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-  .wk-subfilters{display:flex;align-items:center;gap:14px;margin:11px 2px 0;font-size:12.5px;color:var(--sub)}
-  .wk-subfilters label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+  .wk-subfilters{display:flex;flex-wrap:wrap;align-items:center;gap:7px 16px;margin:11px 2px 0;font-size:12.5px;color:var(--sub)}
+  .wk-subfilters label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
   .wk-subfilters input{accent-color:var(--green);width:14px;height:14px;margin:0}
   .wk-sec-head{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 10px;padding-bottom:7px;border-bottom:1.5px solid var(--ink)}
   .wk-sec-title{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.025em}
@@ -1454,28 +1454,28 @@ const WEEKLY = {
   ],
   programs: [
     {
-      name:'북서울미술관 〈배낭 탐험가!〉', loc:'노원', price:'무료', free:true, preschool:true,
+      name:'북서울미술관 〈배낭 탐험가!〉', loc:'노원', price:'무료', free:true, preschool:true, elem:true,
       reserve:'현장 접수', tag:'ok',
       desc:'만 3세~초등(보호자 동반) · 전시 연계 교구 배낭 대여 자율 탐험 (~2/26 화~금, 주말 제외)',
       rule:'1층 안내데스크 · 보호자 신분증 지참',
       url:'https://sema.seoul.go.kr/kr/whatson/education/detail?acadmyEeNo=1613637'
     },
     {
-      name:'서울하수도과학관 〈모두 안녕하수?〉', loc:'성동', price:'무료', free:true, preschool:true,
+      name:'서울하수도과학관 〈모두 안녕하수?〉', loc:'성동', price:'무료', free:true, preschool:true, elem:false,
       reserve:'사전 예약', tag:'req',
       desc:'2021년 이전 출생 유아 동반 가족 · 주말 오전 체험 교육',
       rule:'12/30(수) 10:00 공공서비스예약 선착순',
       url:'https://yeyak.seoul.go.kr'
     },
     {
-      name:'강서구 가양도서관 그림책 쏙쏙', loc:'강서', price:'무료', free:true, preschool:true,
+      name:'강서구 가양도서관 그림책 쏙쏙', loc:'강서', price:'무료', free:true, preschool:true, elem:true,
       reserve:'대기 접수', tag:'ok',
       desc:'유아·어린이 대상 1월 문해력 그림책 프로그램 (1/2 토 14:00)',
       rule:'강서구립도서관 누리집 온라인 신청',
       url:'https://culturepick.co.kr/r/%EC%84%9C%EC%9A%B8-%EA%B0%95%EC%84%9C%EA%B5%AC/%EC%95%84%EC%9D%B4/'
     },
     {
-      name:'서대문자연사박물관 과학도구 대여', loc:'서대문', price:'25,000원/가족', free:false, preschool:false,
+      name:'서대문자연사박물관 과학도구 대여', loc:'서대문', price:'25,000원/가족', free:false, preschool:false, elem:true,
       reserve:'초등 대상', tag:'',
       desc:'초등학생 포함 6가족 · 현미경/망원경 교육 후 4주간 대여 (1/16 토)',
       rule:'1/5(화) 11:00 홈페이지 선착순',
@@ -1484,35 +1484,35 @@ const WEEKLY = {
   ],
   museums: [
     {
-      name:'국립중앙박물관 어린이박물관', loc:'용산', price:'무료', free:true, preschool:true,
+      name:'국립중앙박물관 어린이박물관', loc:'용산', price:'무료', free:true, preschool:true, elem:true,
       reserve:'14일 전 0시 필수', tag:'req',
       desc:'5~9세 주 대상 역사·문화 체험전시 · 36개월 미만도 인원 포함',
       rule:'20분 지각 자동취소·노쇼 60일 제한 · 월 개관',
       url:'https://www.museum.go.kr/MUSEUM/contents/M0104010000.do'
     },
     {
-      name:'서울상상나라', loc:'광진', price:'각 4,000원', free:false, preschool:true,
+      name:'서울상상나라', loc:'광진', price:'각 4,000원', free:false, preschool:true, elem:true,
       reserve:'2주 전 0시 권장', tag:'req',
       desc:'36개월 이상 어린이·성인 동일 (서울 다둥이 무료) · 복합 신체·예술 체험',
       rule:'월 휴관 · 여벌옷/방수가운 개별 지참',
       url:'https://www.seoulchildrensmuseum.org/reservation/individualregistration.do'
     },
     {
-      name:'국립어린이과학관', loc:'종로 혜화', price:'2,000원 / 유아 무료', free:true, preschool:true,
+      name:'국립어린이과학관', loc:'종로 혜화', price:'2,000원 / 유아 무료', free:true, preschool:true, elem:true,
       reserve:'14일 전 0시 필수', tag:'req',
       desc:'상설전시 6세 이하 무료 · 천체투영관·빛놀이터 별도(1,000~1,500원)',
       rule:'주차장 없음(대중교통) · 월 휴관',
       url:'https://www.sciencecenter.go.kr/csc/reserve/reserve-guide'
     },
     {
-      name:'국립과천과학관', loc:'과천', price:'4,000원 / 7세 미만 무료', free:true, preschool:true,
+      name:'국립과천과학관', loc:'과천', price:'4,000원 / 7세 미만 무료', free:true, preschool:true, elem:true,
       reserve:'상설X / 유아관O', tag:'ok',
       desc:'상설 현장 발권 가능 · 유아체험관 3일 전 21:00, 투영관 14일 전 10:00',
       rule:'주차 5,000원(다자녀 50%) · 월 휴관',
       url:'https://www.sciencecenter.go.kr/edu/user/index.do'
     },
     {
-      name:'경기도어린이박물관', loc:'용인 기흥', price:'4,000원', free:false, preschool:true,
+      name:'경기도어린이박물관', loc:'용인 기흥', price:'4,000원', free:false, preschool:true, elem:true,
       reserve:'주말 100% 필수', tag:'req',
       desc:'첫·셋째 주말 무료 · 경기도민·다자녀 50% 할인 · 〈모두의 식탁〉 운영',
       rule:'7일 전 오픈 · 노쇼 6개월 제한 · 월 휴관',
@@ -1533,11 +1533,19 @@ const WEEKLY_FILTERS = [
   { key:'sites',   label:'예약 사이트 모음' }
 ];
 let wkFilter = 'all';
-let wkOnlyP = false;   /* 만 5세(미취학)만 */
-let wkOnlyF = false;   /* 무료만 보기 */
+let wkPreschool = false;   /* 미취학 */
+let wkElem = false;        /* 초등 */
+let wkFree = false;        /* 무료만 보기 */
 
 function wkItems(list){
-  return list.filter(function (it){ return (!wkOnlyP || it.preschool) && (!wkOnlyF || it.free); });
+  return list.filter(function (it){
+    return (!wkPreschool || it.preschool) && (!wkElem || it.elem) && (!wkFree || it.free);
+  });
+}
+
+function wkAgeLabel(it){
+  if (it.preschool && it.elem) return '미취학·초등';
+  return it.elem ? '초등' : '미취학';
 }
 
 function wkTagClass(k){
@@ -1546,14 +1554,14 @@ function wkTagClass(k){
 
 function wkRowHTML(it){
   return '' +
-    '<li class="wk-row">' +
+    '<li class="wk-row" data-preschool="' + (it.preschool ? '1' : '0') + '" data-elem="' + (it.elem ? '1' : '0') + '" data-free="' + (it.free ? '1' : '0') + '">' +
       '<div class="wk-row__top">' +
         '<h3 class="wk-row__title">' + esc(it.name) + '<span class="wk-row__loc">' + esc(it.loc) + '</span></h3>' +
         '<span class="wk-row__price' + (it.free ? '' : ' wk-row__price--paid') + '">' + esc(it.price) + '</span>' +
       '</div>' +
       '<div class="wk-row__badges">' +
         '<span class="' + wkTagClass(it.tag) + '">' + esc(it.reserve) + '</span>' +
-        (it.preschool ? '<span class="wk-tag">만 5세 가능</span>' : '<span class="wk-tag">초등 권장</span>') +
+        '<span class="wk-tag">' + esc(wkAgeLabel(it)) + '</span>' +
       '</div>' +
       '<p class="wk-row__meta">' + esc(it.desc) + '</p>' +
       '<div class="wk-row__foot">' +
@@ -1587,8 +1595,9 @@ function weeklyBoardHTML(){
         }).join('') +
       '</div>' +
       '<div class="wk-subfilters">' +
-        '<label><input type="checkbox" id="wkOnlyPreschool"' + (wkOnlyP ? ' checked' : '') + '> 만 5세(미취학)만</label>' +
-        '<label><input type="checkbox" id="wkOnlyFree"' + (wkOnlyF ? ' checked' : '') + '> 무료만 보기</label>' +
+        '<label><input type="checkbox" id="wkPreschool"' + (wkPreschool ? ' checked' : '') + '> 미취학</label>' +
+        '<label><input type="checkbox" id="wkElem"' + (wkElem ? ' checked' : '') + '> 초등</label>' +
+        '<label><input type="checkbox" id="wkFree"' + (wkFree ? ' checked' : '') + '> 무료만 보기</label>' +
       '</div>' +
       '<section id="wkSecAlerts"' + on(wkFilter === 'all') + '>' +
         '<div class="wk-sec-head">' +
@@ -1806,8 +1815,9 @@ function trackWeeklyFilter(){
     tab_name: '주간보드 ' + (WEEKLY_FILTERS.filter(function (f){ return f.key === wkFilter; })[0] || WEEKLY_FILTERS[0]).label,
     tab_key: 'places_wk_' + wkFilter,
     tab_level: 'filter',
-    only_preschool: wkOnlyP,
-    only_free: wkOnlyF
+    wk_preschool: wkPreschool,
+    wk_elem: wkElem,
+    wk_free: wkFree
   });
 }
 
@@ -1825,8 +1835,10 @@ document.addEventListener('click', function (e){
 }, false);
 
 document.addEventListener('change', function (e){
-  if (e.target && e.target.id === 'wkOnlyPreschool') wkOnlyP = e.target.checked;
-  else if (e.target && e.target.id === 'wkOnlyFree') wkOnlyF = e.target.checked;
+  if (!e.target) return;
+  if (e.target.id === 'wkPreschool') wkPreschool = e.target.checked;
+  else if (e.target.id === 'wkElem') wkElem = e.target.checked;
+  else if (e.target.id === 'wkFree') wkFree = e.target.checked;
   else return;
   applyWeeklyBoard();
   trackWeeklyFilter();
