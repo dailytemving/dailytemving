@@ -79,6 +79,7 @@
 
   /* ── 공정위 고지 (페이지 최상단) ── */
   .aff-top{margin:0;padding:10px 20px;background:var(--green);color:#fff;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:-.005em;text-align:center;word-break:keep-all}
+  .aff-top[hidden]{display:none}
 
   /* ── 메인 탭 (3개) ── */
   .tabs{
@@ -1767,10 +1768,16 @@ function recipePanelHTML(){
 }
 
 /* ───────────────────── 렌더 ───────────────────── */
+/* 상단 공정위 고지 배너: 쿠팡 파트너스 링크가 없는 '아이랑 갈 곳' 탭에서만 숨김 */
+function syncAffTop(){
+  const banner = $('.aff-top');
+  if (banner) banner.hidden = (currentTab === 'places');
+}
 function renderPanel(){
   if (currentTab === 'gifts'){ $('#panel').innerHTML = giftsPanelHTML(); }
   else if (currentTab === 'places'){ $('#panel').innerHTML = placesPanelHTML(); }
   else { $('#panel').innerHTML = recipePanelHTML(); }
+  syncAffTop();
 }
 
 /* ───────────────────── 메인 탭 3개 ───────────────────── */
@@ -2025,6 +2032,7 @@ $('#recipeHeadCount').textContent = RECIPES.length;
 
 /* 첫 화면: 육아템·선물 */
 renderPanel();
+syncAffTop();
 trackTab(TABS.gifts.label, 'gifts', 'main');
 </script>
 </body>
